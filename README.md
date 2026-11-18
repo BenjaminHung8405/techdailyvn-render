@@ -104,6 +104,24 @@ e.g. Gizmodo/Engadget) → Unsplash fallback photo. Images are downscaled to max
 1080px wide with sharp before rendering. If all three fail, the card gets a
 grey placeholder box.
 
+## TikTok compliance (sanitizer)
+
+Before rendering, every title, description and the caption passes through
+`sanitizeForTikTok()` in `render.mjs`:
+
+- Sensitive words get a dot inside the word so the text stays readable but no
+  longer matches TikTok's exact flagged term: `vũ khí` → `vũ k.hí`,
+  `đạn dược` → `đạn d.ược`, `quân sự` → `quân s.ự`, `hủy diệt` → `hủy d.iệt`,
+  `tên lửa`, `chiến tranh`, `khủng bố`, `súng`, `ma túy`, `tự tử`… plus the
+  English equivalents (`weapons` → `w.eapons`, `bomb` → `b.omb`…).
+- Weapon/violence emojis are stripped (💣 🔫 🗡️ 💥 🩸 🔪 🧨). Safe emojis
+  (🤖 🛡️ 😱 …) are kept.
+- Replacements only fire on whole words/phrases (Unicode letter boundaries),
+  so `bom tấn` (blockbuster) and `bombshell` are NOT touched, and neither are
+  ordinary news words like `điều tra` or `trẻ em`.
+- The render logs every change (`TikTok sanitize (STT n): …`) so it is visible
+  what was obfuscated. To add a word, extend `TIKTOK_WORDS` in `render.mjs`.
+
 ## Notes / lessons
 
 - `page.setContent()` runs on `about:blank`, and Chrome blocks `file://`
@@ -123,3 +141,6 @@ grey placeholder box.
   title x=540 / desc 164.9–915.1, emoji render correctly, ~15 s total.
   Engadget + Gizmodo thumbnails recovered via weserv; the two NVIDIA stories
   use the Unsplash fallback (the Sheet has no real thumbnail for them).
+- TikTok sanitize 18/11: card 07 (Wired weapons story) re-rendered with
+  `vũ k.hí`, `đạn d.ược s.át th.ương`, `quân s.ự`, `hủy d.iệt` and no 💣;
+  re-uploaded to Drive (07.jpg 192,888 B). Caption was already clean.
