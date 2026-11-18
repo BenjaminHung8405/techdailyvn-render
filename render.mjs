@@ -73,7 +73,7 @@ const escHtml = (s) =>
 // Also strips weapon/violence emojis (bomb, gun, dagger, explosion, blood).
 // Applied to every title, description and caption before rendering/writing.
 const TIKTOK_WORDS = [
-  // Vietnamese
+  // Vietnamese — weapons / violence
   ['vũ khí', 'vũ k.hí'],
   ['đạn dược', 'đạn d.ược'],
   ['sát thương', 'sát th.ương'],
@@ -87,12 +87,40 @@ const TIKTOK_WORDS = [
   ['quả bom', 'quả b.om'],
   ['súng', 's.úng'],
   ['giết', 'g.iết'],
-  ['ma túy', 'ma t.úy'],
-  ['tự tử', 'tự t.ử'],
+  ['chết', 'ch.ết'],
+  ['tử vong', 't.ử v.ong'],
+  ['đâm', 'đ.âm'],
+  ['bắn', 'b.ắn'],
+  ['ám sát', 'á.m s.át'],
+  ['bạo lực', 'b.ạo l.ực'],
+  ['phát nổ', 'phát n.ổ'],
+  ['nổ bom', 'n.ổ b.om'],
+  ['đánh nhau', 'đ.ánh nh.au'],
   ['đổ máu', 'đổ m.áu'],
-  ['xâm hại', 'xâm h.ại'],
-  ['hiếp dâm', 'h.iếp d.âm'],
   ['lựu đạn', 'l.ựu đ.ạn'],
+  // Vietnamese — drugs / gambling
+  ['ma túy', 'ma t.úy'],
+  ['cần sa', 'c.ần s.a'],
+  ['thuốc phiện', 'th.uốc ph.iện'],
+  ['heroin', 'h.eroin'],
+  ['cocaine', 'c.ocaine'],
+  ['fentanyl', 'f.entanyl'],
+  ['vape', 'v.ape'],
+  ['thuốc lá điện tử', 'th.uốc l.á đ.iện t.ử'],
+  ['cờ bạc', 'c.ờ b.ạc'],
+  ['cá độ', 'c.á đ.ộ'],
+  // Vietnamese — sexual content
+  ['hiếp dâm', 'h.iếp d.âm'],
+  ['xâm hại', 'xâm h.ại'],
+  ['ấu dâm', 'ấ.u d.âm'],
+  ['mại dâm', 'm.ại d.âm'],
+  ['khiêu dâm', 'kh.iêu d.âm'],
+  ['quấy rối tình dục', 'qu.ấy r.ối t.ình d.ục'],
+  ['khỏa thân', 'kh.ỏa th.ân'],
+  // Vietnamese — suicide / self-harm
+  ['tự tử', 'tự t.ử'],
+  ['tự sát', 't.ự s.át'],
+  ['tự làm hại', 't.ự l.àm h.ại'],
   // English (in case an English term leaks into a title/caption)
   ['weapons', 'w.eapons'],
   ['weapon', 'w.eapon'],
@@ -103,6 +131,21 @@ const TIKTOK_WORDS = [
   ['suicide', 's.uicide'],
   ['terrorist', 't.errorist'],
   ['terrorism', 't.errorism'],
+  ['death', 'd.eath'],
+  ['murder', 'm.urder'],
+  ['stabbed', 'st.abbed'],
+  ['stabbing', 'st.abbing'],
+  ['rape', 'r.ape'],
+  ['molest', 'm.olest'],
+  ['molestation', 'm.olestation'],
+  ['kidnap', 'k.idnap'],
+  ['cannabis', 'c.annabis'],
+  ['overdose', 'o.verdose'],
+  ['assault', 'a.ssault'],
+  ['harassment', 'h.arassment'],
+  ['nude', 'n.ude'],
+  ['porn', 'p.orn'],
+  ['sex', 's.ex'],
 ];
 // Replace a phrase only when it stands alone (not part of a longer word).
 // Unicode letter boundaries, so Vietnamese diacritics count as letters
@@ -330,14 +373,15 @@ async function main() {
   const cleanArticles = articles.map((a) => {
     const title = sanitizeForTikTok(a.title);
     const description = sanitizeForTikTok(a.description);
-    if (title !== a.title || description !== a.description) {
+    const wasSanitized = title !== a.title || description !== a.description;
+    if (wasSanitized) {
       console.log(`  TikTok sanitize (STT ${a.stt}):`);
       if (title !== a.title) console.log(`    title: "${a.title}" -> "${title}"`);
       if (description !== a.description) {
         console.log(`    desc: "${a.description.slice(0, 90)}..." -> "${description.slice(0, 90)}..."`);
       }
     }
-    return { ...a, title, description };
+    return { ...a, title, description, wasSanitized };
   });
   const cleanCaption = sanitizeForTikTok(caption ?? '');
   if (cleanCaption !== (caption ?? '')) {
@@ -373,10 +417,22 @@ async function main() {
   console.log(`Input: ${inputPath} (${articles.length} articles, date ${outDate})`);
 
   // Download + downscale thumbnails first (sequential; fast on the Mac).
+  // A sanitized article (weapons/violence/drugs/sexual/suicide words) gets the
+  // neutral Unsplash tech photo instead of its own thumbnail — the article
+  // image itself is often graphic (e.g. a missile/explosion photo), which
+  // TikTok's "Shocking and Graphic Content" rule also flags.
   const thumbs = [];
   for (let i = 0; i < cleanArticles.length; i++) {
-    console.log(`Thumbnail ${i + 1}/${cleanArticles.length}: ${cleanArticles[i].image}`);
-    thumbs.push(await prepareThumbnail(cleanArticles[i].image));
+    const art = cleanArticles[i];
+    const thumbUrl = art.wasSanitized ? UNSPLASH_FALLBACK : art.image;
+    if (art.wasSanitized) {
+      console.log(
+        `Thumbnail ${i + 1}/${cleanArticles.length}: neutral fallback (STT ${art.stt} sanitized, skipping graphic article image)`
+      );
+    } else {
+      console.log(`Thumbnail ${i + 1}/${cleanArticles.length}: ${art.image}`);
+    }
+    thumbs.push(await prepareThumbnail(thumbUrl));
   }
 
   console.log('Launching Google Chrome via Playwright...');
