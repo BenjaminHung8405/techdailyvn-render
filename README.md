@@ -125,11 +125,9 @@ Before rendering, every title, description and the caption passes through
   `điều tra` and `trẻ em` are NOT touched.
 - The render logs every change (`TikTok sanitize (STT n): …`) so it is visible
   what was obfuscated. To add a word, extend `TIKTOK_WORDS` in `render.mjs`.
-- **Graphic thumbnails:** an article that was sanitized (i.e. it contains
-  sensitive words) gets the neutral Unsplash tech photo instead of its own
-  thumbnail — the article image itself is often graphic (e.g. a
-  missile/explosion photo), which TikTok's "Shocking and Graphic Content" rule
-  also flags. The render logs this as `neutral fallback (STT n sanitized…)`.
+- **Thumbnails:** always the article's own image from the Sheet (user
+  decision 18/11). Only the TEXT is sanitized; the photo is never substituted,
+  even for articles about sensitive topics.
 
 ### Curation rules (not code — apply when writing the daily JSON)
 
@@ -177,7 +175,8 @@ Before rendering, every title, description and the caption passes through
   re-uploaded to Drive (07.jpg 192,888 B). Caption was already clean.
 - TikTok sanitize v2 18/11: word list expanded to death/drugs/gambling/
   sexual/suicide groups (23 test cases pass, incl. guards for `bùng nổ`,
-  `tấn công mạng`, `drug discovery`, `take a stab at it`); sanitized
-  articles now get the neutral Unsplash tech photo instead of their own
-  (possibly graphic) thumbnail. Card 07 re-rendered with the circuit-board
-  photo and re-uploaded (07.jpg 210,510 B).
+  `tấn công mạng`, `drug discovery`, `take a stab at it`).
+- Thumbnail rule REVERTED 18/11 (user decision): thumbnails always use the
+  article's own image from the Sheet; only the text is sanitized. Card 07
+  re-rendered with the Wired missile photo + sanitized text and re-uploaded
+  (07.jpg 192,888 B). The neutral-thumbnail substitution is NOT used.

@@ -417,22 +417,13 @@ async function main() {
   console.log(`Input: ${inputPath} (${articles.length} articles, date ${outDate})`);
 
   // Download + downscale thumbnails first (sequential; fast on the Mac).
-  // A sanitized article (weapons/violence/drugs/sexual/suicide words) gets the
-  // neutral Unsplash tech photo instead of its own thumbnail — the article
-  // image itself is often graphic (e.g. a missile/explosion photo), which
-  // TikTok's "Shocking and Graphic Content" rule also flags.
+  // Thumbnails ALWAYS use the article's own image from the Sheet (user
+  // decision 18/11) — never substituted with a neutral photo, even for
+  // sanitized articles. Only the TEXT is sanitized; the photo stays.
   const thumbs = [];
   for (let i = 0; i < cleanArticles.length; i++) {
-    const art = cleanArticles[i];
-    const thumbUrl = art.wasSanitized ? UNSPLASH_FALLBACK : art.image;
-    if (art.wasSanitized) {
-      console.log(
-        `Thumbnail ${i + 1}/${cleanArticles.length}: neutral fallback (STT ${art.stt} sanitized, skipping graphic article image)`
-      );
-    } else {
-      console.log(`Thumbnail ${i + 1}/${cleanArticles.length}: ${art.image}`);
-    }
-    thumbs.push(await prepareThumbnail(thumbUrl));
+    console.log(`Thumbnail ${i + 1}/${cleanArticles.length}: ${cleanArticles[i].image}`);
+    thumbs.push(await prepareThumbnail(cleanArticles[i].image));
   }
 
   console.log('Launching Google Chrome via Playwright...');
