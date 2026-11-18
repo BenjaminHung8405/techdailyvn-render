@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-14",
+  "caption": "Tin công nghệ nổi bật ngày hôm nay",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "FAA tạm dừng hoạt động các sân bay lớn sau sự cố hệ thống điều khiển bay",
+      "description": "Sự cố khiến hệ thống điều khiển bay tại các sân bay chính của Mỹ bị tê liệt, làm gián đoạn hàng trăm chuyến bay. Nguyên nhân được cho là do lỗi phần mềm từ một nhà cung cấp dịch vụ hàng không. Hệ thống đang được khôi phục và các chuyến bay dần được nối lại.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1080&q=80",
+      "link": "https://tuoitre.vn/faa-tam-dung-hoat-dong-san-bay-20241114093105315.htm",
+      "time": "09:31"
+    },
+    {
+      "stt": 2,
+      "title": "Jensen Huang tuyên bố rời Nvidia sau 25 năm làm việc",
+      "description": "Nhà sáng lập và CEO Nvidia tuyên bố sẽ rời công ty sau 25 năm làm việc, nhường lại vị trí cho thế hệ lãnh đạo tiếp theo. Ông Huang cho biết sẽ tập trung vào các dự án cá nhân và đầu tư vào công nghệ mới.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1080&q=80",
+      "link": "https://tuoitre.vn/jensen-huang-roi-nvidia-sau-25-nam-lam-viec-20241114102045315.htm",
+      "time": "10:20"
+    },
+    {
+      "stt": 3,
+      "title": "Google Gemini muốn 'nhìn vào' ví tiền của bạn để hoàn thành giao dịch",
+      "description": "Google đang phát triển tính năng cho phép Gemini xem thông tin ví điện tử để tự động hoàn tất thanh toán mà không cần xác nhận từ người dùng. Tính năng này gây ra nhiều tranh cãi về quyền riêng tư và bảo mật dữ liệu người dùng.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1080&q=80",
+      "link": "https://tuoitre.vn/google-gemini-muon-nhin-vao-vi-tien-cua-ban-de-hoan-thanh-giao-dich-20241114110030315.htm",
+      "time": "11:00"
+    }
+  ]
+}
