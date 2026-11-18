@@ -112,15 +112,46 @@ Before rendering, every title, description and the caption passes through
 - Sensitive words get a dot inside the word so the text stays readable but no
   longer matches TikTok's exact flagged term: `vũ khí` → `vũ k.hí`,
   `đạn dược` → `đạn d.ược`, `quân sự` → `quân s.ự`, `hủy diệt` → `hủy d.iệt`,
-  `tên lửa`, `chiến tranh`, `khủng bố`, `súng`, `ma túy`, `tự tử`… plus the
-  English equivalents (`weapons` → `w.eapons`, `bomb` → `b.omb`…).
+  `chết` → `ch.ết`, `cờ bạc` → `c.ờ b.ạc`, `ấu dâm` → `ấ.u d.âm`,
+  `tự sát` → `t.ự s.át`… plus the English equivalents (`weapons` → `w.eapons`,
+  `bomb` → `b.omb`, `murder` → `m.urder`, `assault` → `a.ssault`…).
+  Groups covered: weapons/violence, death, drugs, gambling, sexual content,
+  suicide/self-harm. (Full list: `TIKTOK_WORDS` in `render.mjs`.)
 - Weapon/violence emojis are stripped (💣 🔫 🗡️ 💥 🩸 🔪 🧨). Safe emojis
   (🤖 🛡️ 😱 …) are kept.
 - Replacements only fire on whole words/phrases (Unicode letter boundaries),
-  so `bom tấn` (blockbuster) and `bombshell` are NOT touched, and neither are
-  ordinary news words like `điều tra` or `trẻ em`.
+  so `bom tấn` (blockbuster), `bombshell`, `bùng nổ` (viral boom),
+  `tấn công mạng` (cyberattack), `drug discovery`, `take a stab at it`,
+  `điều tra` and `trẻ em` are NOT touched.
 - The render logs every change (`TikTok sanitize (STT n): …`) so it is visible
   what was obfuscated. To add a word, extend `TIKTOK_WORDS` in `render.mjs`.
+- **Graphic thumbnails:** an article that was sanitized (i.e. it contains
+  sensitive words) gets the neutral Unsplash tech photo instead of its own
+  thumbnail — the article image itself is often graphic (e.g. a
+  missile/explosion photo), which TikTok's "Shocking and Graphic Content" rule
+  also flags. The render logs this as `neutral fallback (STT n sanitized…)`.
+
+### Curation rules (not code — apply when writing the daily JSON)
+
+- **Misinformation:** prefer confirmed stories from reputable sources; hedge
+  rumors and leaks (`theo báo cáo…`, `được cho là…`) instead of stating them
+  as fact. Gemini summaries can hallucinate — check the key facts against the
+  source link.
+- **Hashtags:** check a hashtag on TikTok before using it. A suppressed
+  hashtag (tied to a sensitive topic, controversy or spam) makes the video
+  invisible in search and feeds even if the content is fine. Current set
+  (#techdailyvn #nvidia #ai #grok #congnghe) is low-risk.
+- **Unoriginal content:** the carousel is a curated digest (Vietnamese
+  summary + translation + original caption), which is transformative, but
+  TikTok still demotes reposted content in the For You feed. Keep the
+  summaries genuinely rewritten, not copied verbatim from the source.
+- **Logo/watermark:** TikTok's Content Sharing Guidelines (for API uploads)
+  ban brand names/logos/watermarks on shared content. We post manually, not
+  via the API, so the small techdailyvn logo is normal creator branding — but
+  if reach drops, the logo is one of the first things to test removing.
+- **AIGC:** our text is AI-assisted (Gemini summaries) but the images are
+  real photos, not AI-generated depictions of people/scenes, so no AIGC label
+  is required. If an AI-generated image is ever used, label it.
 
 ## Notes / lessons
 
@@ -144,3 +175,9 @@ Before rendering, every title, description and the caption passes through
 - TikTok sanitize 18/11: card 07 (Wired weapons story) re-rendered with
   `vũ k.hí`, `đạn d.ược s.át th.ương`, `quân s.ự`, `hủy d.iệt` and no 💣;
   re-uploaded to Drive (07.jpg 192,888 B). Caption was already clean.
+- TikTok sanitize v2 18/11: word list expanded to death/drugs/gambling/
+  sexual/suicide groups (23 test cases pass, incl. guards for `bùng nổ`,
+  `tấn công mạng`, `drug discovery`, `take a stab at it`); sanitized
+  articles now get the neutral Unsplash tech photo instead of their own
+  (possibly graphic) thumbnail. Card 07 re-rendered with the circuit-board
+  photo and re-uploaded (07.jpg 210,510 B).
