@@ -125,9 +125,12 @@ Before rendering, every title, description and the caption passes through
   `điều tra` and `trẻ em` are NOT touched.
 - The render logs every change (`TikTok sanitize (STT n): …`) so it is visible
   what was obfuscated. To add a word, extend `TIKTOK_WORDS` in `render.mjs`.
-- **Thumbnails:** always the article's own image from the Sheet (user
-  decision 18/11). Only the TEXT is sanitized; the photo is never substituted,
-  even for articles about sensitive topics.
+- **Portrait thumbnails:** if the article image is portrait (taller than wide,
+  e.g. a TechCrunch og:image), `prepareThumbnail` pre-crops it to 3:2
+  landscape anchored at the top (`sharp` `resize(1080, 720, {fit:'cover',
+  position:'top'})`) before embedding — otherwise the card's
+  `object-fit: cover` center-crop cuts the subject's face off (seen 19/11 on
+  the Nadella card). Landscape images are only downscaled, never cropped.
 
 ### Curation rules (not code — apply when writing the daily JSON)
 

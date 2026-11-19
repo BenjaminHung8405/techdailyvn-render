@@ -209,10 +209,19 @@ async function prepareThumbnail(url) {
   for (const u of [url, weservUrl(url), UNSPLASH_FALLBACK]) {
     try {
       const buf = await fetchBuffer(u);
-      const small = await sharp(buf)
-        .resize(1080, null, { withoutEnlargement: true })
-        .jpeg({ quality: 82 })
-        .toBuffer();
+      const meta = await sharp(buf).metadata();
+      let pipeline = sharp(buf);
+      if (meta.height > meta.width) {
+        // Portrait source (e.g. a TechCrunch og:image): the card's photo
+        // box is landscape 3:2 and object-fit:cover center-crops it, which
+        // cuts the subject's face off the top (seen 19/11 on the Nadella
+        // card). Pre-crop to 3:2 anchored at the top so the face survives —
+        // faces sit in the upper part of a portrait.
+        pipeline = pipeline.resize(1080, 720, { fit: 'cover', position: 'top' });
+      } else {
+        pipeline = pipeline.resize(1080, null, { withoutEnlargement: true });
+      }
+      const small = await pipeline.jpeg({ quality: 82 }).toBuffer();
       return `data:image/jpeg;base64,${small.toString('base64')}`;
     } catch (e) {
       console.warn(`  thumbnail failed (${u}): ${e.message}`);
