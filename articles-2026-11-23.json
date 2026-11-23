@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-23",
+  "caption": "Nhà khoa học trưởng OpenAI đề xuất “phanh” tốc độ AI, trong khi các ngân hàng Mỹ cấm bot AI chạm vào tài khoản của bạn — kiểm soát AI đang thành chủ đề nóng nhất tuần. Bạn ủng hộ siết chặt hay để AI tự do phát triển? 🤔\n#techdailyvn #openai #ai #nganhang #congnghe",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "Giới hạn tốc độ AI: Liệu có khả thi? 🤔",
+      "description": "Tốc độ phát triển AI đang khiến nhiều người lo ngại. Một nhà khoa học hàng đầu từ OpenAI vừa đưa ra ý tưởng về việc làm chậm lại tiến trình này. Nhưng làm thế nào để đo lường “tốc độ AI” và liệu việc áp đặt giới hạn có thực sự hiệu quả? Đây là một cuộc tranh luận cực kỳ quan trọng về tương lai của công nghệ. Bạn nghĩ sao về việc “phanh” AI lại?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/05/openai-logo-code-background.jpg?resize=1200,798"
+    },
+    {
+      "stt": 2,
+      "title": "Ngân hàng nói KHÔNG với AI cá nhân của bạn! 🚫",
+      "description": "Cẩn thận nhé các tín đồ AI! Các tổ chức tài chính lớn ở Mỹ đang cấm tiệt các bot AI của bên thứ ba truy cập tài khoản ngân hàng của bạn. Lý do ư? Họ lo ngại về bảo mật và cảnh báo rằng mỗi sai sót do AI gây ra sẽ hoàn toàn là trách nhiệm của bạn. Bạn có dùng AI để quản lý tài chính không, và thấy quyết định này có hợp lý?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/",
+      "image": "https://media.wired.com/photos/6b0080a25f35c47a5c116087/master/pass/GettyImages-2285133719.jpg"
+    },
+    {
+      "stt": 3,
+      "title": "AI Music bị 'tẩy chay' trong game! 🎮",
+      "description": "Cộng đồng game thủ The Binding of Isaac đang dậy sóng! Sau khi phát hiện một số đoạn nhạc trong bản cập nhật Repentance Plus được tạo bằng AI (có cả metadata của Suno), nhà phát triển đã phải vội vàng gỡ bỏ. Sự việc này lại một lần nữa dấy lên tranh cãi về việc sử dụng AI trong sáng tạo nghệ thuật. Bạn có đồng ý với phản ứng của cộng đồng không?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://www.theverge.com/games/1039770/binding-of-isaac-ai-music",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/j7yPmbNCP4I-HD.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 4,
+      "title": "Cảnh sát AI đang theo dõi giao dịch Crypto của bạn! 🕵️♀️",
+      "description": "Những người hoạt động trong lĩnh vực tiền điện tử cần chú ý! Các công cụ AI tiên tiến đang được sử dụng để giám sát chặt chẽ các giao dịch blockchain. Nghe có vẻ như một bộ phim viễn tưởng, nhưng nó đang là thực tế. Liệu đây có phải là bước tiếp theo trong việc kiểm soát tội phạm, hay chỉ là một công cụ giúp chống tội phạm? Bạn có cảm thấy bị giám sát khi giao dịch tiền điện tử không?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://gizmodo.com/ai-cops-are-now-tracking-crypto-transactions-through-the-dystopian-blockchain-panopticon-2000843186",
+      "image": "https://gizmodo.com/app/uploads/2026/11/crypto-hack-1280x853.jpg"
+    },
+    {
+      "stt": 5,
+      "title": "Các sự cố sập mạng diện rộng sẽ còn tiếp diễn 🤯",
+      "description": "Chỉ trong vài tuần gần đây, chúng ta đã chứng kiến hàng loạt sự cố lớn từ FAA, Outlook cho đến ngân hàng JPMorgan Chase. Đáng lo ngại hơn, các chuyên gia cảnh báo rằng đây chỉ là khởi đầu! Khi hệ thống công nghệ ngày càng phức tạp, nguy cơ sập mạng diện rộng cũng tăng lên. Bạn đã từng gặp rắc rối lớn nào vì sự cố công nghệ chưa?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://www.theverge.com/tech/1039851/major-tech-outages",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 6,
+      "title": "Kính AI biến thành máy nhắc lời, đỉnh cao! ✨",
+      "description": "Bạn có tưởng tượng mình thuyết trình mà không cần kịch bản giấy? Giờ đây, với những chiếc kính thông minh AI phù hợp, bạn có thể biến chúng thành một chiếc máy nhắc lời cá nhân siêu tiện lợi. Điều này không chỉ giúp bạn tự tin hơn khi nói trước đám đông mà còn mở ra vô vàn ứng dụng sáng tạo khác. Bạn có muốn sở hữu một chiếc kính AI như vậy không?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://www.engadget.com/2319553/how-to-use-ai-glasses-as-teleprompter/",
+      "image": "https://www.engadget.com/img/gallery/how-to-use-ai-glasses-as-a-teleprompter/l-intro-1794839468.jpg"
+    },
+    {
+      "stt": 7,
+      "title": "Bảo vệ PS5 khi bay: Tips không thể bỏ qua! ✈️",
+      "description": "Mang theo chiếc PS5 yêu quý khi đi máy bay là nỗi băn khoăn của nhiều game thủ. Làm sao để đảm bảo \"em nó\" an toàn tuyệt đối qua các chặng đường dài? Bạn cần chuẩn bị kỹ lưỡng hoặc chấp nhận mọi mối quan hệ stream từ xa. Đừng bỏ lỡ những mẹo vô cùng hữu ích để bảo vệ \"cục cưng\" của mình nhé! Bạn thường mang theo món đồ công nghệ nào khi đi du lịch?",
+      "time": "07:00:50 23/11/2026",
+      "link": "https://www.engadget.com/2319558/best-way-secure-playstation-5-for-flight-travel/",
+      "image": "https://www.engadget.com/img/gallery/what-is-the-best-way-to-secure-your-playstation-5-for-a-flight/intro-1794602643.jpg"
+    }
+  ]
+}
