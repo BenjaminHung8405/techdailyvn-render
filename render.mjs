@@ -14,6 +14,7 @@ import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
 import { sanitizeForTikTok } from './lib/sanitize-tiktok.mjs';
+import { validateInput } from './lib/validate-input.mjs';
 
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, 'output');
@@ -265,12 +266,20 @@ async function main() {
     console.error(`Expected articles-${date}.json or articles.json in ${ROOT}`);
     process.exit(1);
   }
-  const data = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
-  const { date: jsonDate, caption, articles } = data;
-  if (!jsonDate || !Array.isArray(articles) || articles.length === 0) {
-    console.error(`Invalid input ${inputPath}: need {date, caption, articles[]}`);
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(inputPath, 'utf-8'));
+  } catch (err) {
+    console.error(`Invalid JSON in ${inputPath}: ${err.message}`);
     process.exit(1);
   }
+  const errors = validateInput(data);
+  if (errors.length) {
+    console.error(`Invalid input ${inputPath}:`);
+    errors.forEach((e) => console.error(`  - ${e}`));
+    process.exit(1);
+  }
+  const { date: jsonDate, caption, articles } = data;
   const outDate = jsonDate;
 
   // Sanitize titles/descriptions/caption for TikTok (weapons/violence words
