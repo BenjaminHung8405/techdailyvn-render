@@ -152,6 +152,49 @@ test('render.mjs fails loudly on malformed JSON', async () => {
   }
 });
 
+test('validateInput: whitespace-only title/image/link/time/stt are invalid', () => {
+  expectInvalid((d) => {
+    d.articles[0].title = '   ';
+    return d;
+  }, 'articles[0].title');
+  expectInvalid((d) => {
+    d.articles[0].image = '  ';
+    return d;
+  }, 'articles[0].image');
+  expectInvalid((d) => {
+    d.articles[0].link = '\t';
+    return d;
+  }, 'articles[0].link');
+  expectInvalid((d) => {
+    d.articles[0].time = ' ';
+    return d;
+  }, 'articles[0].time');
+  expectInvalid((d) => {
+    d.articles[0].stt = '   ';
+    return d;
+  }, 'articles[0].stt');
+});
+
+test('validateInput: title with surrounding spaces but real content is valid', () => {
+  const d = validInput();
+  d.articles[0].title = '  Apple  ';
+  assert.deepEqual(validateInput(d), []);
+});
+
+test('validateInput: impossible calendar dates are invalid', () => {
+  for (const bad of ['2031-13-45', '2031-02-30', '2031-02-29', '2031-04-31']) {
+    expectInvalid((d) => {
+      d.date = bad;
+      return d;
+    }, 'date');
+  }
+});
+
+test('validateInput: leap day 2032-02-29 is valid', () => {
+  const d = validInput();
+  d.date = '2032-02-29';
+  assert.deepEqual(validateInput(d), []);
+});
 function runRender(inputPath) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ['render.mjs', '--input', inputPath], {
