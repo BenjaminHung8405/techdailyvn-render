@@ -17,6 +17,12 @@
 # installed (e.g. `git push --no-verify` or a fresh clone bypasses it).
 set -euo pipefail
 
+# node/npm live in /opt/homebrew/bin, which is NOT on PATH for
+# non-interactive shells — the gate must not depend on the caller.
+if ! command -v npm >/dev/null 2>&1; then
+  export PATH="/opt/homebrew/bin:$PATH"
+fi
+
 cd "$(git rev-parse --show-toplevel)"
 
 echo "pre-push: running npm run verify ..."
