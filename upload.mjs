@@ -6,31 +6,20 @@
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { parseUploadArgs } from './lib/parse-upload-args.mjs';
 
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, 'output');
 const RCLONE_REMOTE = 'gdrive';
 const DEST = `${RCLONE_REMOTE}:techdailyvn/latest`;
 
-function parseArgs() {
-  const args = process.argv.slice(2);
-  let date = null;
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--date' && args[i + 1]) date = args[++i];
-    else if (/^\d{4}-\d{2}-\d{2}$/.test(args[i])) date = args[i];
-  }
-  if (!date) {
-    date = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
-  }
-  return date;
-}
 
 function run(cmd) {
   return execSync(cmd, { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
 async function main() {
-  const date = parseArgs();
+  const date = parseUploadArgs(process.argv.slice(2));
   const sourceDir = path.join(OUTPUT_DIR, date);
   if (!fs.existsSync(sourceDir)) {
     console.error(`Source directory does not exist: ${sourceDir}`);
