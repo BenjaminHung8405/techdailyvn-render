@@ -1,0 +1,7 @@
+# graphify ignore -- Node (techdailyvn-render). Read by graphify extract by default.
+.git/
+graphify-out/
+node_modules/
+output/
+*.log
+*.bak
