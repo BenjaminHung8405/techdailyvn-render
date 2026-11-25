@@ -16,6 +16,7 @@ import path from 'path';
 import { sanitizeForTikTok } from './lib/sanitize-tiktok.mjs';
 import { validateInput } from './lib/validate-input.mjs';
 import { cardHtml, coverHtml } from './lib/slide-html.mjs';
+import { parseRenderArgs } from './lib/parse-render-args.mjs';
 
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, 'output');
@@ -29,22 +30,6 @@ const COVER_FILE = path.join(ASSETS_DIR, 'begin_page.png');
 const LOGO_FILE = path.join(ASSETS_DIR, 'logo-362.png'); // 362x67, 1:1 at 361.8px wide
 
 // ---------- CLI ----------
-function parseArgs() {
-  const args = process.argv.slice(2);
-  let date = null;
-  let input = null;
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--date' && args[i + 1]) date = args[++i];
-    else if (args[i] === '--input' && args[i + 1]) input = args[++i];
-    else if (/^\d{4}-\d{2}-\d{2}$/.test(args[i])) date = args[i];
-  }
-  if (!date) {
-    // Today in Asia/Ho_Chi_Minh, as YYYY-MM-DD.
-    date = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
-  }
-  return { date, input };
-}
-
 function resolveInput(date, inputArg) {
   if (inputArg) return inputArg;
   const dated = path.join(ROOT, `articles-${date}.json`);
@@ -113,7 +98,7 @@ async function prepareThumbnail(url) {
 
 // ---------- main ----------
 async function main() {
-  const { date, input } = parseArgs();
+  const { date, input } = parseRenderArgs(process.argv.slice(2));
   const inputPath = resolveInput(date, input);
   if (!fs.existsSync(inputPath)) {
     console.error(`Input not found: ${inputPath}`);
