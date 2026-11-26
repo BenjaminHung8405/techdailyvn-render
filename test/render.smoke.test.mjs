@@ -74,7 +74,7 @@ async function writeFixture() {
 
 function runRender(inputPath) {
   return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, ['render.mjs', '--input', inputPath], {
+    const child = spawn(process.execPath, ['render.mjs', '--input', inputPath, '--edition', 'chieu'], {
       cwd: ROOT,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -98,6 +98,10 @@ test('smoke: renders cover + 2 cards at 1080x1920', { timeout: 60_000 }, async (
     await t.test('render.mjs --input fixture exits 0', async () => {
       const { code, stdout, stderr } = await runRender(FIXTURE);
       assert.equal(code, 0, `render.mjs exited ${code}\n--- stdout ---\n${stdout}\n--- stderr ---\n${stderr}`);
+      assert.ok(
+        stdout.includes('Rendering cover (TIN CHIỀU 1/1/2030)'),
+        `cover log line missing the edition label\n--- stdout ---\n${stdout}`
+      );
     });
 
     await t.test('writes 01-03.jpg + non-empty caption.txt', async () => {

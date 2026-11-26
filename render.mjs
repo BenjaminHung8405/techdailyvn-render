@@ -17,6 +17,7 @@ import { sanitizeForTikTok } from './lib/sanitize-tiktok.mjs';
 import { validateInput } from './lib/validate-input.mjs';
 import { cardHtml, coverHtml } from './lib/slide-html.mjs';
 import { parseRenderArgs } from './lib/parse-render-args.mjs';
+import { coverDateStr } from './lib/cover-date.mjs';
 
 const ROOT = process.cwd();
 const OUTPUT_DIR = path.join(ROOT, 'output');
@@ -98,7 +99,7 @@ async function prepareThumbnail(url) {
 
 // ---------- main ----------
 async function main() {
-  const { date, input } = parseRenderArgs(process.argv.slice(2));
+  const { date, input, edition } = parseRenderArgs(process.argv.slice(2));
   const inputPath = resolveInput(date, input);
   if (!fs.existsSync(inputPath)) {
     console.error(`Input not found: ${inputPath}`);
@@ -190,10 +191,8 @@ async function main() {
 
   const rendered = [];
   try {
-    // Cover (01.jpg): date from the JSON date, vi-VN format.
-    const dateStr = `Ngày ${new Date(`${outDate}T00:00:00+07:00`).toLocaleDateString('vi-VN', {
-      timeZone: 'Asia/Ho_Chi_Minh',
-    })}`;
+    // Cover (01.jpg): edition label + date from the JSON date, e.g. "TIN SÁNG 27/11/2026".
+    const dateStr = coverDateStr(outDate, edition);
     console.log(`Rendering cover (${dateStr})...`);
     await page.setContent(coverHtml(dateStr, fontCss, coverDataUri), {
       waitUntil: 'networkidle',
