@@ -72,14 +72,15 @@ test('decodeEntities table (current behaviour, recorded — not fixed)', () => {
   }
 });
 
-test('cardHtml structure: header, escaped text, 1080x1920 body, images, fonts', () => {
+test('cardHtml structure: header, escaped text, 1080x1350 body, images, fonts', () => {
   const html = cardHtml(ARTICLE, THUMB, FONT_CSS, LOGO);
   assert.ok(html.includes('<!DOCTYPE html>'));
   assert.ok(html.includes('Điểm Tin Công Nghệ'));
   assert.ok(html.includes('Nvidia &lt;vượt&gt; qua &amp; "mọi" nghi ngờ'));
   assert.ok(html.includes('CEO trở lại &amp; dẫn dắt — 100% chắc chắn'));
   assert.ok(html.includes('width: 1080px'));
-  assert.ok(html.includes('height: 1920px'));
+  assert.ok(html.includes('height: 1350px'));
+  assert.ok(html.includes('height: 486px')); // 16:9 photo box
   assert.ok(html.includes(`<img src="${THUMB}" alt="thumbnail" />`));
   assert.ok(html.includes(`<img class="brand-logo" src="${LOGO}" alt="techdailyvn" />`));
   assert.ok(html.includes(FONT_CSS));
@@ -91,11 +92,17 @@ test('cardHtml with null thumbnail renders the grey box, no thumbnail img', () =
   assert.ok(!html.includes('alt="thumbnail"'));
 });
 
-test('coverHtml structure: escaped date, cover img, cover-date class, 1080x1920', () => {
+test('coverHtml structure: escaped date, cover img, cover-date class, 1080x1350', () => {
   const html = coverHtml(DATE_STR, FONT_CSS, COVER);
   assert.ok(html.includes('<div class="cover-date">25/11/2026</div>'));
   assert.ok(html.includes(`<img class="cover-bg" src="${COVER}" alt="cover" />`));
   assert.ok(html.includes('cover-date'));
   assert.ok(html.includes('1080px'));
-  assert.ok(html.includes('1920px'));
+  assert.ok(html.includes('1350px'));
+  // All cover text is HTML now (the 4:5 background is text-free):
+  // title + tagline pill + handle over the bottom shade.
+  assert.ok(html.includes('<div class="cover-title">ĐIỂM TIN CÔNG NGHỆ</div>'));
+  assert.ok(html.includes('<div class="cover-tagline">Cùng TechDaily khám phá thế giới Tech.</div>'));
+  assert.ok(html.includes('<div class="cover-handle">@techdailyvn</div>'));
+  assert.ok(html.includes('cover-shade'));
 });

@@ -3,8 +3,10 @@
 // Input: articles-<date>.json (or --input / articles.json fallback).
 // Output: output/<date>/01.jpg (cover) + 02..NN.jpg (cards) + caption.txt.
 // Layout is the HCTI template (v2/03-generate_carousel_images.mjs) verbatim:
-// canvas 1080x1920, margins 108px, gaps 34px, title Montserrat 32 Bold centered
-// (750.2px), description Montserrat 26 Bold justified, logo bottom-right.
+// canvas 1080x1350 (4:5, single ratio for TikTok + Instagram + Facebook),
+// margins 72px vertical / 108px horizontal, gaps 24px, photo 864x486 (16:9),
+// title Montserrat 32 Bold centered (750.2px), description Montserrat 26 Bold
+// justified, logo bottom-right.
 //
 // NOTE: page.setContent() runs on about:blank, and Chrome blocks file://
 // subresources from a non-file page — so every image and font is inlined as a
@@ -27,7 +29,7 @@ const UNSPLASH_FALLBACK =
 const CHROME_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FONT_MONTSERRAT = path.join(ASSETS_DIR, 'Montserrat-Bold.ttf');
 const FONT_NOTO = path.join(ASSETS_DIR, 'NotoSans-Bold.ttf');
-const COVER_FILE = path.join(ASSETS_DIR, 'begin_page.png');
+const COVER_FILE = path.join(ASSETS_DIR, 'begin_page_45.png'); // 4:5, text-free (begin_page.png is the retired 9:16 cover)
 const LOGO_FILE = path.join(ASSETS_DIR, 'logo-362.png'); // 362x67, 1:1 at 361.8px wide
 
 // ---------- CLI ----------
@@ -80,11 +82,11 @@ async function prepareThumbnail(url) {
       let pipeline = sharp(buf);
       if (meta.height > meta.width) {
         // Portrait source (e.g. a TechCrunch og:image): the card's photo
-        // box is landscape 3:2 and object-fit:cover center-crops it, which
+        // box is landscape 16:9 and object-fit:cover center-crops it, which
         // cuts the subject's face off the top (seen 19/11 on the Nadella
-        // card). Pre-crop to 3:2 anchored at the top so the face survives —
+        // card). Pre-crop to 16:9 anchored at the top so the face survives —
         // faces sit in the upper part of a portrait.
-        pipeline = pipeline.resize(1080, 720, { fit: 'cover', position: 'top' });
+        pipeline = pipeline.resize(1080, 608, { fit: 'cover', position: 'top' });
       } else {
         pipeline = pipeline.resize(1080, null, { withoutEnlargement: true });
       }
@@ -186,10 +188,11 @@ async function main() {
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
-  const context = await browser.newContext({ viewport: { width: 1080, height: 1920 } });
+  const context = await browser.newContext({ viewport: { width: 1080, height: 1350 } });
   const page = await context.newPage();
 
   const rendered = [];
+  let overflowFailed = false;
   try {
     // Cover (01.jpg): edition label + date from the JSON date, e.g. "TIN SÁNG 27/11/2026".
     const dateStr = coverDateStr(outDate, edition);
@@ -231,6 +234,24 @@ async function main() {
           console.error('  CENTERING CHECK FAILED — see numbers above');
         }
       }
+      // Overflow guard (every card): nothing may run past the 1350px canvas.
+      // The 4:5 card is 570px shorter than the old 9:16 one, so a long title +
+      // long description can overflow where it used to fit. Fail loudly.
+      const overflow = await page.evaluate(() => {
+        const els = [...document.querySelectorAll('.header,.thumbnail-wrapper,.title,.description,.footer')].map((el) => {
+          const r = el.getBoundingClientRect();
+          return { cls: el.className, bottom: +r.bottom.toFixed(1) };
+        });
+        return { scrollHeight: document.body.scrollHeight, els };
+      });
+      const over = overflow.els.filter((e) => e.bottom > 1350.5);
+      if (overflow.scrollHeight > 1350 || over.length) {
+        console.error(
+          `  OVERFLOW CHECK FAILED (STT ${article.stt}): scrollHeight=${overflow.scrollHeight}, ` +
+            over.map((e) => `${e.cls} bottom=${e.bottom}`).join(', ')
+        );
+        overflowFailed = true;
+      }
       const cardPath = path.join(outDir, `${String(i + 2).padStart(2, '0')}.jpg`);
       await page.screenshot({ path: cardPath, type: 'jpeg', quality: 85 });
       rendered.push(cardPath);
@@ -248,14 +269,18 @@ async function main() {
   for (const f of rendered) {
     const meta = await sharp(f).metadata();
     const size = fs.statSync(f).size;
-    const good = meta.width === 1080 && meta.height === 1920;
+    const good = meta.width === 1080 && meta.height === 1350;
     if (!good) ok = false;
     console.log(`  ${path.basename(f)}: ${meta.width}x${meta.height}, ${size} bytes${good ? '' : '  <-- WRONG SIZE'}`);
   }
   const cap = fs.readFileSync(path.join(outDir, 'caption.txt'), 'utf-8');
   console.log(`  caption.txt: ${cap.length} chars`);
-  console.log(ok ? 'Done — all images are 1080x1920.' : 'DONE WITH SIZE ERRORS — see above.');
+  console.log(ok ? 'Done — all images are 1080x1350.' : 'DONE WITH SIZE ERRORS — see above.');
   if (!ok) process.exit(1);
+  if (overflowFailed) {
+    console.error('DONE WITH OVERFLOW ERRORS — a card ran past the 1350px canvas; shorten the title/description and re-render.');
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

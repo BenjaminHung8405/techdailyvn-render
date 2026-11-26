@@ -87,7 +87,7 @@ function runRender(inputPath) {
   });
 }
 
-test('smoke: renders cover + 2 cards at 1080x1920', { timeout: 60_000 }, async (t) => {
+test('smoke: renders cover + 2 cards at 1080x1350', { timeout: 60_000 }, async (t) => {
   try {
     const fixture = await writeFixture();
     assert.ok(
@@ -113,13 +113,13 @@ test('smoke: renders cover + 2 cards at 1080x1920', { timeout: 60_000 }, async (
       assert.ok(caption.trim().length > 0, 'caption.txt is empty');
     });
 
-    await t.test('every JPEG is 1080x1920 jpeg and larger than 10 KB', async () => {
+    await t.test('every JPEG is 1080x1350 jpeg and larger than 10 KB', async () => {
       for (const name of EXPECTED_FILES) {
         const file = path.join(OUT_DIR, name);
         const meta = await sharp(file).metadata();
         const size = fs.statSync(file).size;
         assert.equal(meta.width, 1080, `${name} width`);
-        assert.equal(meta.height, 1920, `${name} height`);
+        assert.equal(meta.height, 1350, `${name} height`);
         assert.equal(meta.format, 'jpeg', `${name} format`);
         assert.ok(size > 10 * 1024, `${name} is only ${size} bytes`);
       }
