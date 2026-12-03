@@ -2,3 +2,18 @@ node_modules/
 output/
 .DS_Store
 graphify-out/
+
+# Secrets - never commit (public repo)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+*service-account*.json
+auth*.json
+session*.json
+*.local
+# Logs & coverage
+*.log
+coverage/
