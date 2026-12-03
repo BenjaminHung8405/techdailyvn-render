@@ -8,11 +8,9 @@
 # versions and why are recorded in docs/ci.md. Bump a pin only with a
 # recorded reason; a bump is itself a CI change and must go green first.
 #
-# NOTE (2026-12-03): this repo has no GitHub remote yet — the clone's origin
-# is a local bare repo, and no BenjaminHung8405/techdailyvn-render repo
-# exists on GitHub. This workflow is ready but cannot run until the repo is
-# created on GitHub and pushed there (Ben's decision). Do not remove this
-# note silently; update docs/ci.md when the remote is added.
+# NOTE (2026-12-03): the GitHub repo BenjaminHung8405/techdailyvn-render
+# (public) was created 2026-12-03 and this workflow runs there. The clone's
+# origin is still the local bare repo; the GitHub remote is named `github`.
 name: CI
 
 on:
@@ -48,6 +46,10 @@ jobs:
       # points + lib files, then node --test (95 tests, 2026-12-03).
       - name: Install dependencies
         run: npm ci
+      # The smoke tests launch a browser via render.mjs; the runner has no
+      # system Chrome, so install Playwright's bundled Chromium first.
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
       - name: Verify (syntax checks + tests)
         run: npm run verify
 

@@ -1,6 +1,6 @@
 # Hosted CI (GitHub Actions)
 
-- **Status:** workflow built 2026-12-03 on branch `ci/pyr-2-4-render` (PYR-2.4 of the inverted-pyramid plan, Phase 2). **BLOCKED — no GitHub repo yet:** the clone's origin is a local bare repo (`/Users/benjaminhung8405/git-remotes/techdailyvn-render.git`) and no `BenjaminHung8405/techdailyvn-render` repo exists on GitHub (verified 2026-12-03 by authenticated search). This workflow cannot run until Ben creates the GitHub repo and adds it as a remote (public or private — Ben's decision). Merge to `main` only after a green run on the branch, once the remote exists.
+- **Status:** workflow built 2026-12-03 on branch `ci/pyr-2-4-render` (PYR-2.4 of the inverted-pyramid plan, Phase 2). The GitHub repo `BenjaminHung8405/techdailyvn-render` (public) was created 2026-12-03 and the workflow runs there. Run #1 (47102199661) failed on the 3 smoke subtests because the runner has no system Chrome (see Browser below); run #2 (47102202337, negative demo) is red as designed but also shows the same smoke failures. Fix (this branch, 2026-12-03): `render.mjs` falls back to Playwright's bundled Chromium + CI installs it before Verify. Merge to `main` only after a green run on the branch.
 - **Workflow file:** `.github/workflows/ci.yml`
 - **Runners:** GitHub-hosted `ubuntu-latest` (decision D1, 2026-11-26: no Mac-hosted runner, no self-hosted runner).
 - **Cost:** runs are short (one `npm ci` + verify). GitHub Free includes 2,000 Actions minutes per month for private repos; a run takes about a minute, so even daily runs use a negligible share.
@@ -15,6 +15,12 @@
 Both jobs must pass. CI fails means no merge.
 
 The workflow runs with top-level permissions `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API; without it the secret-scan job fails 403 on `pull_request` events (found on ai-coworkers PR #1, run #3, 2026-12-03).
+
+## Browser (system Chrome vs Playwright Chromium)
+
+- **Locally on the Mac**, `render.mjs` launches the system Google Chrome via the hardcoded path `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` (`CHROME_PATH`, line 29).
+- **In CI** (`ubuntu-latest`) that path does not exist, so `render.mjs` now falls back to Playwright's bundled Chromium: it passes `executablePath` only when `fs.existsSync(CHROME_PATH)` is true, otherwise it launches without it (fix 2026-12-03, after run #1 failed its 3 smoke subtests on the missing path). The CI `verify` job installs the bundled browser first (`npx playwright install chromium --with-deps`, after `npm ci`).
+- The Mac behavior is unchanged: the path exists there, so the system Chrome is still used.
 
 ## Triggers
 
@@ -37,9 +43,10 @@ The plan's PYR-2.4 acceptance is `npm run verify` + secret scan only. Markdown l
 ## Local verification
 
 - `npm run verify` passes on the Mac (2026-12-03, Node v26.10.0): 95 tests, 0 fail.
+- Post-fix (2026-12-03): `npm run verify` still passes on the Mac after the Chromium fallback (95 tests, 0 fail); the system Chrome path exists on the Mac, so the fallback is not triggered locally.
 - Gitleaks pre-check (2026-12-03, local, 33 commits scanned): no leaks found, exit 0.
 - Negative demo: branch `ci-negative-demo-render` seeds a deliberately failing test; it fails locally (see commit message). Its GitHub run cannot be verified until the repo exists on GitHub.
 
 ## Branch protection
 
-Not set — there is no GitHub repo to protect yet. When the repo exists on GitHub, set a ruleset like ai-coworkers `main-ci-gate` (target `main`, required checks `verify` + `secret-scan`, no PR requirement, restrict deletions + block force pushes on).
+Not set yet. The GitHub repo exists now (public, created 2026-12-03); set a ruleset like ai-coworkers `main-ci-gate` (target `main`, required checks `verify` + `secret-scan`, no PR requirement, restrict deletions + block force pushes on) when the workflow is merged to `main`.
