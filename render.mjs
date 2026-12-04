@@ -183,8 +183,9 @@ async function main() {
   }
 
   console.log('Launching Google Chrome via Playwright...');
+  // Use the macOS system Chrome when present; otherwise fall back to Playwright's bundled Chromium (CI runners have no system Chrome).
   const browser = await chromium.launch({
-    executablePath: CHROME_PATH,
+    ...(fs.existsSync(CHROME_PATH) ? { executablePath: CHROME_PATH } : {}),
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });

@@ -1,0 +1,69 @@
+# CI for techdailyvn-render — PYR-2.4 (inverted-pyramid plan section 6 Phase 2).
+# Jobs: `npm run verify` (syntax checks + node --test) and a gitleaks secret
+# scan, on every push + PR. Pattern adapted from ai-coworkers PYR-2.2
+# (.github/workflows/ci.yml there), which proved this shape green on
+# 2026-12-03. See docs/ci.md.
+#
+# Pins: every action is pinned to a major version, never @latest. The exact
+# versions and why are recorded in docs/ci.md. Bump a pin only with a
+# recorded reason; a bump is itself a CI change and must go green first.
+#
+# NOTE (2026-12-03): the GitHub repo BenjaminHung8405/techdailyvn-render
+# (public) was created 2026-12-03 and this workflow runs there. The clone's
+# origin is still the local bare repo; the GitHub remote is named `github`.
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  # gitleaks in ScanPullRequest mode lists PR commits via the API
+  # (GET /repos/.../pulls/:number/commits), so the token needs
+  # pull-requests: read - without it the secret-scan job fails 403
+  # on pull_request events (ai-coworkers PR #1, run #3, 2026-12-03).
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v6, actions/setup-node v6 — current majors, same
+      # pins as ai-coworkers PYR-2.2 (see docs/ci.md).
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      # package-lock.json is committed, so npm ci reproduces the exact
+      # dependency tree. `npm run verify` runs node --check on the entry
+      # points + lib files, then node --test (95 tests, 2026-12-03).
+      - name: Install dependencies
+        run: npm ci
+      # The smoke tests launch a browser via render.mjs; the runner has no
+      # system Chrome, so install Playwright's bundled Chromium first.
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium --with-deps
+      - name: Verify (syntax checks + tests)
+        run: npm run verify
+
+  secret-scan:
+    name: secret-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # Full history, so a secret committed earlier is caught too.
+          fetch-depth: 0
+      # gitleaks/gitleaks-action v2 — current major line. Scans the whole
+      # checkout for secrets; any finding fails the job.
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
