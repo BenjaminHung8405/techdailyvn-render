@@ -188,7 +188,15 @@ function main() {
   const addViolation = (ruleId, file, line, message) => {
     const rule = rules.get(ruleId);
     const desc = rule ? rule.description : '';
-    const suffix = desc ? ` — ${desc} (see docs/boundaries.md ${ruleId})` : '';
+    // Pinned format (docs/boundaries.md, Output format): a single
+    // parenthetical. If the description already ends with one, the
+    // reference goes inside it ("... (pure functions only; see ...)"),
+    // otherwise it is appended ("... (see ...)").
+    const suffix = desc
+      ? desc.endsWith(')')
+        ? ` — ${desc.slice(0, -1)}; see docs/boundaries.md ${ruleId})`
+        : ` — ${desc} (see docs/boundaries.md ${ruleId})`
+      : '';
     violations.push({
       file,
       line,

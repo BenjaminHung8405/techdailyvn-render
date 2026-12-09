@@ -72,7 +72,7 @@ does NOT fail the check.
 
 Empty allowlist — any import is an R1 violation.
 
-### test/*.test.mjs (class allowlist, not per-file)
+### test/*.test.mjs (class allowlist, with per-file restrictions for fast-check and sharp)
 
 | Specifier | Reason | Restricted to |
 | --- | --- | --- |
