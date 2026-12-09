@@ -1,0 +1,155 @@
+{
+  "allowlist": {
+    "lib/*.mjs": [],
+    "render.mjs": [
+      {
+        "reason": "launches browser, chromium.launch",
+        "specifier": "playwright"
+      },
+      {
+        "reason": "downscales thumbnails, reads output image metadata",
+        "specifier": "sharp"
+      },
+      {
+        "reason": "reads article JSON and assets, writes output JPGs and caption.txt",
+        "specifier": "fs"
+      },
+      {
+        "reason": "joins input/output/asset paths",
+        "specifier": "path"
+      },
+      {
+        "reason": "pure sanitizeForTikTok",
+        "specifier": "./lib/sanitize-tiktok.mjs"
+      },
+      {
+        "reason": "pure validateInput",
+        "specifier": "./lib/validate-input.mjs"
+      },
+      {
+        "reason": "pure cardHtml/coverHtml",
+        "specifier": "./lib/slide-html.mjs"
+      },
+      {
+        "reason": "pure parseRenderArgs",
+        "specifier": "./lib/parse-render-args.mjs"
+      },
+      {
+        "reason": "pure coverDateStr",
+        "specifier": "./lib/cover-date.mjs"
+      }
+    ],
+    "test/*.test.mjs": [
+      {
+        "reason": "test runner",
+        "specifier": "node:test"
+      },
+      {
+        "reason": "assertions",
+        "specifier": "node:assert/strict"
+      },
+      {
+        "reason": "reads fixtures and output files",
+        "specifier": "node:fs"
+      },
+      {
+        "reason": "joins fixture/output paths",
+        "specifier": "node:path"
+      },
+      {
+        "reason": "temp dirs",
+        "specifier": "node:os"
+      },
+      {
+        "reason": "resolves test file paths (fileURLToPath)",
+        "specifier": "node:url"
+      },
+      {
+        "reason": "spawn only — exercises entry points as subprocesses",
+        "specifier": "node:child_process"
+      },
+      {
+        "files": [
+          "test/sanitize-tiktok.property.test.mjs",
+          "test/validate-input.property.test.mjs"
+        ],
+        "reason": "property tests only, the two .property.test.mjs files",
+        "specifier": "fast-check"
+      },
+      {
+        "files": [
+          "test/render.smoke.test.mjs"
+        ],
+        "reason": "render.smoke.test.mjs only — asserts output image dimensions",
+        "specifier": "sharp"
+      },
+      {
+        "reason": "the module under test, one lib per test file",
+        "specifier": "../lib/*.mjs"
+      }
+    ],
+    "upload.mjs": [
+      {
+        "reason": "only file allowed to shell out — runs rclone via execSync",
+        "specifier": "child_process"
+      },
+      {
+        "reason": "checks dated source dir, lists .jpg files, checks caption.txt",
+        "specifier": "fs"
+      },
+      {
+        "reason": "joins output/<date> paths",
+        "specifier": "path"
+      },
+      {
+        "reason": "pure parseUploadArgs",
+        "specifier": "./lib/parse-upload-args.mjs"
+      }
+    ]
+  },
+  "bannedEverywhere": [
+    "reference/",
+    "scripts/",
+    "output/",
+    "assets/",
+    "*.json",
+    "import()",
+    "require()"
+  ],
+  "rules": [
+    {
+      "appliesTo": "lib/*.mjs",
+      "description": "lib/ modules must not import anything (pure functions only)",
+      "id": "R1",
+      "name": "lib-purity"
+    },
+    {
+      "appliesTo": [
+        "render.mjs",
+        "upload.mjs"
+      ],
+      "description": "Entry points may import only lib/ plus their own declared deps; render.mjs never imports child_process, upload.mjs never imports playwright/sharp, neither imports the other",
+      "id": "R2",
+      "name": "render-upload-separation"
+    },
+    {
+      "appliesTo": "test/*.test.mjs",
+      "description": "Tests may import lib/ plus Node builtins plus declared devDeps only; never render.mjs, upload.mjs or reference/",
+      "id": "R3",
+      "name": "test-isolation"
+    },
+    {
+      "appliesTo": "scope",
+      "description": "Nothing in scope imports reference/, scripts/, output/, assets/ or any .json; no dynamic import() and no require() anywhere in scope",
+      "id": "R4",
+      "name": "frozen-reference-and-data"
+    }
+  ],
+  "scope": [
+    "render.mjs",
+    "upload.mjs",
+    "lib/*.mjs",
+    "test/*.test.mjs"
+  ],
+  "version": 1
+}

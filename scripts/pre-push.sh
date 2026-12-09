@@ -5,10 +5,11 @@
 #   cp scripts/pre-push.sh .git/hooks/pre-push
 #   chmod +x .git/hooks/pre-push
 #
-# What it does: runs `npm run verify` (syntax checks for render.mjs,
-# upload.mjs and lib/sanitize-tiktok.mjs, then the node:test suite including
-# the golden-master smoke test) and exits non-zero if anything fails, so the
-# push is rejected.
+# What it does: runs `npm run verify` (node --check on render.mjs,
+# upload.mjs and the 6 lib/*.mjs files, then the node:test suite including
+# the golden-master smoke test), then `npm run check-boundaries`
+# (dependency-boundary check, R1–R4, see docs/boundaries.md), and exits
+# non-zero if anything fails, so the push is rejected.
 #
 # KNOWN LIMITATION: there is no pre-receive hook on the bare remote
 # (~/git-remotes/techdailyvn-render.git). A bare repo has no worktree and no
@@ -32,3 +33,10 @@ if ! npm run verify; then
   exit 1
 fi
 echo "pre-push: npm run verify passed."
+
+echo "pre-push: running npm run check-boundaries ..."
+if ! npm run check-boundaries; then
+  echo "pre-push: check-boundaries FAILED — push rejected." >&2
+  exit 1
+fi
+echo "pre-push: check-boundaries passed."

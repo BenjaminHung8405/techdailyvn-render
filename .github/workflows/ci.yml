@@ -1,6 +1,7 @@
 # CI for techdailyvn-render — PYR-2.4 (inverted-pyramid plan section 6 Phase 2).
-# Jobs: `npm run verify` (syntax checks + node --test) and a gitleaks secret
-# scan, on every push + PR. Pattern adapted from ai-coworkers PYR-2.2
+# Jobs: `npm run verify` (syntax checks + node --test), a gitleaks secret
+# scan, and (PYR-3.1) `npm run check-boundaries` in the dependency-graph
+# job, on every push + PR. Pattern adapted from ai-coworkers PYR-2.2
 # (.github/workflows/ci.yml there), which proved this shape green on
 # 2026-12-03. See docs/ci.md.
 #
@@ -52,6 +53,17 @@ jobs:
         run: npx playwright install chromium --with-deps
       - name: Verify (syntax checks + tests)
         run: npm run verify
+
+  dependency-graph:
+    name: dependency-graph
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - name: Check dependency boundaries
+        run: npm run check-boundaries
 
   secret-scan:
     name: secret-scan

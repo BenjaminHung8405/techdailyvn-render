@@ -10,9 +10,10 @@
 | Job | What it runs | What fails it |
 | --- | --- | --- |
 | `verify` | `npm ci` + `npm run verify` (`node --check` on entry points + lib files, then `node --test`) | Any syntax error or failing test |
+| `dependency-graph` | `npm run check-boundaries` (no `npm ci` — the checker uses Node builtins only) | Any boundary violation (R1–R4, unresolved relative import, import cycle, missing config) — see docs/boundaries.md |
 | `secret-scan` | `gitleaks/gitleaks-action` over the full checkout | Any secret found in any commit |
 
-Both jobs must pass. CI fails means no merge.
+All three jobs must pass. CI fails means no merge.
 
 The workflow runs with top-level permissions `contents: read` plus `pull-requests: read`. The second is required because gitleaks in ScanPullRequest mode lists the PR commits via the API; without it the secret-scan job fails 403 on `pull_request` events (found on ai-coworkers PR #1, run #3, 2026-12-03).
 
@@ -36,6 +37,10 @@ The workflow runs with top-level permissions `contents: read` plus `pull-request
 
 Node in CI is major `26` (the Mac uses Node v26.10.0; the repo has no `engines` field or `.nvmrc`). Bump a pin only with a recorded reason; a bump is itself a CI change and must go green first.
 
+The `dependency-graph` job (PYR-3.1) adds no new pins: it reuses
+`actions/checkout@v6` and `actions/setup-node@v6`, and runs no `npm ci`
+(the checker uses Node builtins only, so the job should run in ~15–20s).
+
 ## Why no markdown-lint job
 
 The plan's PYR-2.4 acceptance is `npm run verify` + secret scan only. Markdown lint (used in ai-coworkers PYR-2.2) is not added: this repo's markdown is one README plus notes, and adding a lint job would be scope beyond the plan row. If the repo later wants it, add `DavidAnson/markdownlint-cli2-action@v22` as a third job with its own config file.
@@ -46,7 +51,15 @@ The plan's PYR-2.4 acceptance is `npm run verify` + secret scan only. Markdown l
 - Post-fix (2026-12-03): `npm run verify` still passes on the Mac after the Chromium fallback (95 tests, 0 fail); the system Chrome path exists on the Mac, so the fallback is not triggered locally.
 - Gitleaks pre-check (2026-12-03, local, 33 commits scanned): no leaks found, exit 0.
 - Negative demo: branch `ci-negative-demo-render` seeds a deliberately failing test; it fails locally (see commit message). Its GitHub run cannot be verified until the repo exists on GitHub.
+- `npm run check-boundaries` (PYR-3.1, 2026-12-09, Node v26.10.0): expected output `check-boundaries: OK — 18 file(s), 65 import(s) checked, 0 violations`, exit 0. Run it locally before pushing; the pre-push hook runs it after `npm run verify`, and the `dependency-graph` CI job runs it without `npm ci`.
 
 ## Branch protection
 
-Not set yet. The GitHub repo exists now (public, created 2026-12-03); set a ruleset like ai-coworkers `main-ci-gate` (target `main`, required checks `verify` + `secret-scan`, no PR requirement, restrict deletions + block force pushes on) when the workflow is merged to `main`.
+Set: ruleset `main-ci-gate` (settings/rules/28710306, target `main`,
+required checks `verify` + `secret-scan`, no PR requirement, restrict
+deletions + block force pushes on) — per the ai-coworkers status record
+(PYR-2.4, verified 2026-12-04). This was NOT re-verified live on GitHub
+for this change; re-verify before relying on it.
+
+`dependency-graph` will be added to the required checks only after its
+first green run on `main`.
