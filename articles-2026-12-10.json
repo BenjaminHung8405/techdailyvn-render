@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-10",
+  "caption": "CEO Cloudflare vừa 'châm ngòi' cuộc tranh cãi nảy lửa với cộng đồng crypto khi cảnh báo Bitcoin trước nguy cơ máy tính lượng tử. Cùng lúc, ChatGPT siết chặt các cuộc trò chuyện bạo lực, còn Google tung Gemini cho dân văn phòng. Liệu AI đang trở thành 'cảnh sát' của internet, hay chỉ đang tự bảo vệ mình? 🤔 #techdailyvn #Cloudflare #ChatGPT #Gemini #AI",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "Cloudflare CEO 'châm ngòi' chiến tranh: Crypto vs Cloudflare trên X? ⚔️",
+      "description": "CEO Cloudflare, Matthew Prince, vừa 'gây bão' trên X khi ám chỉ về lỗ hổng bảo mật của Bitcoin, khiến cộng đồng tiền mã hóa 'nóng mắt'. Ông cho rằng việc các nhà đầu tư Bitcoin xem nhẹ nguy cơ từ máy tính lượng tử là quá ngây thơ. Liệu đây có phải là khởi đầu cho một cuộc đối đầu mới trong giới công nghệ và tài chính không?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://www.theverge.com/tech/1052926/matthew-prince-x-crypto-vs-cloudflare",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK428_CRYPTO_D.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 2,
+      "title": "ChatGPT 'thắt chặt vòng vây', hạn chế tương tác bạo lực 🛡️",
+      "description": "OpenAI vừa công bố các biện pháp an toàn mới cho ChatGPT, nhằm ngăn chặn các cuộc trò chuyện có 'nguy cơ bạo lực' cao. Hệ thống sẽ tự động cảnh báo, kết thúc hội thoại hoặc thậm chí tạm khóa tài khoản người dùng. Liệu các biện pháp này có đủ sức răn đe và bảo vệ người dùng tốt hơn?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1053443/openai-chatgpt-violent-conversations",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/violence-interventions-conversation-and-account-pause.webp?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 3,
+      "title": "Google tung Gemini cho 'dân cày' văn phòng, tạo 'siêu trợ lý' riêng 🤖",
+      "description": "Gemini giờ đây đã sẵn sàng cho môi trường làm việc, có khả năng 'xử lý' các tác vụ trong Google Workspace và nhiều dịch vụ khác. Điểm đặc biệt là khả năng tạo các 'Mini' AI chuyên biệt cho từng cá nhân hoặc đội nhóm. Bạn đã sẵn sàng để AI 'gánh' bớt việc chưa?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://www.theverge.com/tech/1052532/google-gemini-ai-agent-work-minis",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 4,
+      "title": "Nvidia tung 'chiêu bài' mới: Nghiên cứu sâu bên trong AI của robot 🧠",
+      "description": "Startup World Mechanics vừa gọi vốn 30 triệu USD để 'mổ xẻ' mạng nơ-ron, tìm hiểu cách AI hiểu về thế giới vật lý. Mục tiêu là đi sâu vào bên trong các mô hình AI để giải mã cách chúng xử lý thông tin, đặc biệt là trong lĩnh vực robot. Đây có phải là bước tiến lớn để tối ưu hóa AI trong tương lai?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://techcrunch.com/2026/12/09/world-mechanics-launches-with-30-million-to-peer-inside-the-ai-that-powers-robots/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303423320.jpg?resize=1200,800"
+    },
+    {
+      "stt": 5,
+      "title": "Malware 'dỏm' của Iran làm tê liệt hạ tầng nước Mỹ, có bóng dáng AI? 💧",
+      "description": "Một loại malware được cho là của Iran, tuy đơn giản nhưng lại gây ra gián đoạn nghiêm trọng cho hơn trăm cơ sở cấp nước tại Mỹ. Điều đáng nói là mã độc này có thể đã được lập trình bằng AI. Sự phát triển của AI đang mở ra những mối đe dọa an ninh mạng mới nào cho các hạ tầng trọng yếu?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://www.wired.com/story/the-malware-iran-used-to-hack-us-water-utilities-was-disruptive-simple-and-likely-ai-coded/",
+      "image": "https://media.wired.com/photos/6b18b5d2e4cdec1f3aeb752f/master/pass/The%20Malware%20Iran%20Used%20to%20Hack%20US%20Water%20Utilities%20Was%20Disruptive,%20Simple,%20and%20Likely%20AI-Coded_v2.jpg"
+    },
+    {
+      "stt": 6,
+      "title": "Kodak 'hồi sinh' phim microfilm, đối phó nguy cơ mất dữ liệu số 🎞️",
+      "description": "Trước bão hòa về các vụ tấn công mạng và lo ngại về sự an toàn của mã hóa, Kodak quyết định sản xuất lại phim microfilm. Đây được xem là giải pháp dự phòng dữ liệu analog cho các tổ chức, trường học và thư viện. Liệu phương pháp lưu trữ 'cổ điển' này có trở thành xu hướng trong thời đại số hóa?",
+      "time": "07:00:07 10/12/2026",
+      "link": "https://www.theverge.com/tech/1053033/kodak-brings-back-microfilm-as-a-backup-against-digital-data-loss",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2302992816.jpg?quality=90&strip=all&crop=0,0,100,100"
+    }
+  ]
+}
