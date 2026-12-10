@@ -26,7 +26,7 @@ style (cover + news cards), ready to upload to Google Drive. It replaces
 the Pipedream Satori step (timed out, burned credits) and the HCTI cloud
 step (free quota exhausted). Rendering is done by the installed Google
 Chrome via Playwright — real CSS, so there is no Satori-style centering
-bug and emoji render correctly (README.md:1–9).
+bug and emoji render correctly (README.md:1–10).
 
 It is a LIVE pipeline component: the newsBot n8n workflow writes the
 article JSON and the daily 07:15 Asia/Saigon run renders and publishes
@@ -95,7 +95,7 @@ Enforcement chain for every boundary: `npm run check-boundaries`
 (locally) → `scripts/pre-push.sh` (on every push, after
 `npm run verify`) → the `dependency-graph` job in `.github/workflows/ci.yml`
 (on every push + PR; a required check in the `main-ci-gate` ruleset
-alongside `verify` and `secret-scan` — see docs/ci.md). Exit 0 = pass,
+alongside `verify` and `secret-scan` (ruleset main-ci-gate, id 28710306, verified live 2026-12-10)). Exit 0 = pass,
 exit 1 = fail. No auto-fix, no file modification. Current state
 (2026-12-10): `check-boundaries: OK — 18 file(s), 65 import(s) checked,
 0 violations`.
