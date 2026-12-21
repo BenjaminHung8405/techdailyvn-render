@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-21",
+  "caption": "OpenAI tuyên bố giải được bài toán Millennium Prize, còn Steam sắp thu thuế tại Việt Nam từ đầu năm sau. Một bên là AI chạm tới đỉnh toán học, một bên chạm thẳng vào ví game thủ Việt — tin nào khiến bạn bất ngờ hơn? #techdailyvn #openai #steam #ai #vietnam",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "OpenAI Skydive: AI tự động làm mọi thứ trên iPhone của bạn 🤯",
+      "description": "Bạn có tin AI có thể tự động chơi game, trả lời tin nhắn TikTok hay thậm chí mặc cả mua hàng online không? Mới đây, một thử nghiệm với OpenAI Skydive đã cho thấy điều đó.  Tác giả bài viết đã \"ngả mũ\" vì tốc độ chóng mặt và khả năng \"săn deal\" ấn tượng của agent này. Liệu đây có phải là tương lai của tương tác giữa người và máy tính? Cùng bàn luận nhé!",
+      "time": "07:00:11 21/12/2026",
+      "link": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
+      "image": "https://media.wired.com/photos/6b25bc7dea3a6017c8ff353d/master/pass/Gear_I%20Let%20OpenAI%E2%80%99s%20Skydive%20Loose%20on%20My%20iPhone%E2%80%94and%20I%20Could%20Barely%20Keep%20Up_v2.jpg"
+    },
+    {
+      "stt": 2,
+      "title": "OpenAI lại gây chấn động: Giải mã bài toán nghìn đô trong Toán học 😮",
+      "description": "Không chỉ tạo ra các mô hình AI đột phá, OpenAI vừa tuyên bố đã giải được một trong những bài toán danh giá nhất của lĩnh vực Toán học - Millennium Prize. Nếu được xác minh, đây sẽ là một bước tiến lớn, cho thấy AI đang dần vượt qua giới hạn của con người trong nhiều lĩnh vực chuyên sâu. Cộng đồng toán học và AI đang đứng ngồi không yên. Bạn nghĩ sao về khả năng này?",
+      "time": "07:00:11 21/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 3,
+      "title": "Tin nóng: Steam chuẩn bị thu thuế tại Việt Nam, game thủ và dev sẽ ra sao? 💸",
+      "description": "Sự hiện diện của Việt Nam trên bảng thuế của Steam cho thấy một thay đổi lớn sắp tới. Thuế VAT sẽ được tính trực tiếp vào giá bán và có hiệu lực từ đầu năm sau. Điều này sẽ ảnh hưởng thế nào đến thị trường game và cộng đồng lập trình viên tại Việt Nam? Liệu có dẫn đến tình trạng chặn IP hay thay đổi cách chúng ta tiếp cận nền tảng này không?",
+      "time": "07:00:11 21/12/2026",
+      "link": "https://genk.vn/steam-sap-thu-thue-o-viet-nam-lieu-co-bi-go-chan-165261220195906768.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/20/z54883260755077e11ee51713e3dc1-1985-6179-1717054-77650b00-0-17-408-670-crop-1797782054565200117281.webp"
+    },
+    {
+      "stt": 4,
+      "title": "Mỹ siết chặt kiểm soát xuất khẩu chip, ảnh hưởng ngành công nghệ toàn cầu ⚛️",
+      "description": "Thượng viện Mỹ vừa thông qua dự luật kiểm soát xuất khẩu chip mới, có khả năng tác động sâu sắc đến chuỗi cung ứng công nghệ toàn cầu. Bước đi này được kỳ vọng sẽ định hình lại cục diện sản xuất và cạnh tranh trong ngành bán dẫn. Đây là động thái đáng chú ý cho các nhà phát triển và doanh nghiệp công nghệ. Chúng ta nên chuẩn bị như thế nào cho những thay đổi này?",
+      "time": "07:00:11 21/12/2026",
+      "link": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?resize=1200,800"
+    },
+    {
+      "stt": 5,
+      "title": "Timothée Chalamet lên SNL, kêu gọi 'hãm phanh' AI 🚨",
+      "description": "Ngay cả những ngôi sao Hollywood cũng đang bày tỏ quan ngại về sự phát triển nhanh chóng của AI. Trong tập SNL mới nhất, Timothée Chalamet đã có một lời kêu gọi mạnh mẽ về việc đặt ra các ranh giới cho ngành công nghiệp AI. Điều này phản ánh nỗi lo chung của xã hội về tác động của AI. Bạn nghĩ sao về việc cần có 'guardrails' cho AI?",
+      "time": "07:00:11 21/12/2026",
+      "link": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/chalamet-screenshot.jpg?resize=1200,597"
+    }
+  ]
+}
