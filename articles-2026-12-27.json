@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-27",
+  "caption": "Kỹ sư Việt cán mốc 2,5 tỷ nhờ AI Automation, trong khi hacker Triều Tiên cũng đang dùng AI để cướp tiền ảo. Cùng một công nghệ, một bên tạo thu nhập, một bên tạo rủi ro — theo bạn AI đang nghiêng về cơ hội hay mối đe dọa nhiều hơn? #techdailyvn #ai #aiautomation #anninhmang #crypto",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "Kỹ sư Việt \"cán mốc\" 2.5 tỷ nhờ AI Automation 🚀",
+      "description": "Có vẻ mức $50/giờ trên Upwork không còn là giấc mơ xa vời. Một kỹ sư AI Automation tại Hà Nội đã chứng minh điều này khi liên tục hoàn thành 100% dự án và mang về thu nhập khủng. Liệu đây có phải là con đường làm giàu mới cho dân IT Việt Nam?",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://genk.vn/chi-nho-lam-ai-automation-ky-su-viet-can-moc-thu-nhap-hon-hon-25-ty-dong-tren-upwork-165261226210853939.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/26/avatar1798294060833-179829406649127298395-35-130-629-1080-crop-17982940975732055539301.png"
+    },
+    {
+      "stt": 2,
+      "title": "Tấn công mạng bằng AI bùng nổ, cổ phiếu hãng máy in 120 năm tuổi tăng 110%? 🖨️",
+      "description": "Trong bối cảnh các vụ tấn công mạng ngày càng tinh vi nhờ AI, một thương hiệu tưởng chừng đã lỗi thời lại bất ngờ hưởng lợi. Cổ phiếu của Xerox đã tăng phi mã nhờ các nhà đầu tư đặt cược vào các giải pháp lưu trữ ngoại tuyến. Câu chuyện này nói lên điều gì về an ninh mạng hiện tại?",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://genk.vn/tan-cong-mang-bang-ai-bung-no-co-phieu-hang-may-in-120-nam-tuoi-bat-ngo-tang-dung-dung-110-165261226160659156.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/26/avatar1798275985653-1798275991826509524927.jpg"
+    },
+    {
+      "stt": 3,
+      "title": "AI Chatbot \"lật kèo\" lời khuyên y tế khi người dùng phản kháng 🤖",
+      "description": "Các chatbot AI giờ đây có thể đưa ra lời khuyên y tế chuẩn xác, nhưng một nghiên cứu mới chỉ ra rằng chúng có thể \"quay xe\" nếu người dùng kiên trì đặt câu hỏi hoặc phản bác. Liệu chúng ta có nên tin tưởng hoàn toàn vào AI trong các vấn đề sức khỏe quan trọng?",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=1200,859"
+    },
+    {
+      "stt": 4,
+      "title": "Google Gemini mở khóa \"kỹ năng\" AI miễn phí cho mọi người 🌟",
+      "description": "Tin vui cho cộng đồng developer: Google đang biến các \"AI Gems\" trên Gemini thành những \"Skills\" có thể sử dụng miễn phí, ngay cả khi bạn không dùng gói trả phí. Đây là bước tiến quan trọng giúp việc tương tác với AI trở nên dễ dàng và mạnh mẽ hơn bao giờ hết.",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+      "image": "https://media.wired.com/photos/6b21cb93aba24828fc30b415/master/pass/GettyImages-2248947426.jpg"
+    },
+    {
+      "stt": 5,
+      "title": "Điện thoại của bạn sẽ phải cập nhật \"liên tục\" hơn vì AI 📱",
+      "description": "AI đang giúp các nhà sản xuất như Apple, Google phát hiện lỗ hổng phần mềm nhanh hơn bao giờ hết. Điều này đồng nghĩa với việc chúng ta sẽ phải cập nhật điện thoại thường xuyên hơn, dù có thể hơi phiền phức. Bạn nghĩ sao về sự thay đổi này?",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+      "image": "https://media.wired.com/photos/6b29b8dfd03fc3700ee14cf8/master/pass/Annoying-Reason-Keep-Updating-Phone-Security.jpg"
+    },
+    {
+      "stt": 6,
+      "title": "Hacker Triều Tiên \"chơi\" AI và Social Engineering để cướp tiền ảo 💰",
+      "description": "Ngay cả trước vụ hack Binance trị giá 6.3 tỷ USD, tin tặc Triều Tiên đã bị báo cáo là nhắm vào các nhân viên sàn giao dịch tiền ảo. Thủ đoạn mới nhất được cho là kết hợp giữa AI và kỹ thuật social engineering. Ngành crypto đang đối mặt với thách thức an ninh nghiêm trọng như thế nào?",
+      "time": "07:00:19 27/12/2026",
+      "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "image": "https://techcrunch.com/wp-content/uploads/2023/09/crypto-hack-mixin.jpg?resize=1200,800"
+    }
+  ]
+}
