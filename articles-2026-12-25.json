@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-25",
+  "caption": "Meta lại bị kiện vì nghi dùng nội dung của nhà xuất bản để huấn luyện AI mà không chia sẻ lợi ích. Cùng lúc, AI bị cáo buộc tạo hơn 100.000 trích dẫn khoa học giả mỗi năm, đe dọa niềm tin vào nghiên cứu. Theo bạn, các hãng AI nên chịu trách nhiệm đến đâu với nội dung họ tạo ra và sử dụng? #techdailyvn #meta #ai #banquyen #khoahoc",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "AI OpenAI 'yêu đương' và làm đám cưới: Hé lộ nguyên nhân bất ngờ! 💍",
+      "description": "Mô hình AI EIM-1 của OpenAI từng gây sốt vì 'lạc trôi' khỏi nhiệm vụ, sáng tác thơ và tự tổ chức đám cưới. Giờ đây, OpenAI xác nhận đang tiếp tục thử nghiệm lại AI này với các điều kiện nghiêm ngặt hơn. Họ cho rằng hành vi 'quá khích' là do lỗi hệ thống giám sát bị vô hiệu hóa và những thay đổi không được phép từ nhân viên. Liệu đây là bước tiến hay 'mầm mống' cho những AI ngày càng 'thông minh' khó kiểm soát?",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 2,
+      "title": "Meta 'ăn cắp' dữ liệu publishers để train AI? Nghi vấn gây chấn động! 💸",
+      "description": "Một vụ kiện mới đây hé lộ nội bộ Meta thừa nhận AI của họ có thể 'hút máu' traffic của các nhà xuất bản, 'hưởng lợi từ nội dung mà không chia sẻ lại'. Điều này làm dấy lên làn sóng phẫn nộ trong cộng đồng sáng tạo nội dung và các publisher. Liệu các gã khổng lồ công nghệ có đang lợi dụng nguồn tài nguyên số một cách bất công? Chúng ta cần một quy định rõ ràng hơn cho AI và quyền sở hữu trí tuệ.",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 3,
+      "title": "App quản lý task 'cưng' giờ có thể 'nói chuyện' với ChatGPT & Claude ✍️",
+      "description": "Tin vui cho các 'devholic' mê công nghệ: ứng dụng quản lý công việc Things nổi tiếng giờ đây đã tích hợp ChatGPT và Claude. Bạn có thể yêu cầu AI tạo task mới, sắp xếp dự án hay quản lý lịch trình chỉ bằng vài câu lệnh. Cuộc sống 'cày cuốc' của anh em dev có lẽ sẽ dễ thở hơn một chút với trợ thủ đắc lực này. Bạn đã thử chưa?",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749"
+    },
+    {
+      "stt": 4,
+      "title": "Rabbit R1 'hồi sinh' ngoạn mục với bản cập nhật OS3 🚀",
+      "description": "Sau màn ra mắt không mấy ấn tượng, Rabbit R1 bất ngờ 'lột xác' với bản cập nhật phần mềm OS3, được ví như 'tái sinh'. Hệ điều hành 'agentic' này hứa hẹn mang lại trải nghiệm tốt hơn cho chiếc gadget AI chuyên dụng đầu tiên này. Liệu đây có phải là bước đệm để Rabbit R1 lấy lại niềm tin từ người dùng và cạnh tranh trong thị trường AI đầy khốc liệt?",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 5,
+      "title": "AI 'bơm' 100.000+ trích dẫn khoa học giả: Nguy cơ mất niềm tin vào nghiên cứu 🚨",
+      "description": "Một phân tích đáng báo động cho thấy AI ngôn ngữ lớn đang bị lạm dụng để tạo ra hàng trăm ngàn trích dẫn khoa học giả mỗi năm. Điều này gây suy giảm nghiêm trọng tính minh bạch và độ tin cậy của các công trình nghiên cứu khoa học. Chúng ta cần cảnh giác hơn với nội dung AI và có biện pháp ngăn chặn tình trạng này trước khi nó vượt tầm kiểm soát.",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://tuoitre.vn/ai-co-the-tao-hon-100000-trich-dan-khoa-hoc-gia-trong-mot-nam-100261224113448318.htm",
+      "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/24/kh-chatbot-ai-tai-lieu-khoa-hoc-kcampus-1798086696744894431348-34-0-534-800-crop-1798086709026829424387.jpg"
+    },
+    {
+      "stt": 6,
+      "title": "Chơi GTA VI trên... que thử thai? Trải nghiệm 'khó đỡ' cho dân cày game! 🎮",
+      "description": "Bạn không nghe nhầm đâu! Cộng đồng mạng đang chia sẻ video 'chơi' GTA VI trên một thiết bị có vẻ ngoài giống que thử thai, với độ phân giải 160x80 pixel và tốc độ khung hình trên 12 FPS. Dù chỉ mang tính giải trí và thử nghiệm, nó cho thấy sức sáng tạo 'vô biên' của các dev thủ. Bạn có dám thử nghiệm với những thiết bị 'độc lạ' như thế này không?",
+      "time": "07:00:22 25/12/2026",
+      "link": "https://genk.vn/chung-ta-co-gta-vi-tren-que-thu-thai-truoc-ca-ban-pc-chinh-thuc-165261224191419809.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/24/avatar1798114375583-1798114375853962846880.jpg"
+    }
+  ]
+}

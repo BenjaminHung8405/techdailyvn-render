@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-29",
+  "caption": "Springer Nature sập nhiều ngày vì tấn công mạng, còn công ty liên quan Nvidia bị khởi tố hình sự tại Singapore vì chuyển trái phép máy chủ chip. Theo bạn, rủi ro lớn nhất của ngành tech 2027 là hacker hay chuỗi cung ứng chip? #techdailyvn #anninhmang #nvidia #ai #singapore",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "Năm 2026: AI thay đổi cục diện an ninh mạng thế nào?",
+      "description": "AI không chỉ là viễn cảnh xa vời, mà đang dần định hình lại bức tranh an ninh mạng hiện tại. Dù mang lại những tiến bộ vượt bậc, AI cũng tiềm ẩn không ít rủi ro. Liệu đây là bước tiến hay bước lùi trong cuộc chiến bảo mật số?",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2023/04/getty-security-illustration-1152x648.jpg"
+    },
+    {
+      "stt": 2,
+      "title": "Google 'kê cao gối' bảo vệ Gemini trước hiểm họa AI phá mã hóa",
+      "description": "Google đang tăng cường lớp bảo vệ cho các mô hình Gemini mới nhất, nhằm ngăn chặn chúng bị lợi dụng cho mục đích xấu. Điều này đặt ra câu hỏi về sự cân bằng giữa phát triển AI và đảm bảo an toàn cho các hệ thống nhạy cảm như ngân hàng hay truyền thông cá nhân. Liệu chúng ta đã sẵn sàng cho kỷ nguyên AI?",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://tuoitre.vn/google-tang-cuong-bao-ve-gemini-truoc-nguy-co-ai-pha-vo-ma-hoa-100261228111255485.htm",
+      "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/28/kh-gemini-app-reuters-1798430819848684092970-33-0-533-800-crop-1798430825652953225150.jpg"
+    },
+    {
+      "stt": 3,
+      "title": "Bê bối tấn công mạng: Trang web của Springer Nature 'sập' nhiều ngày",
+      "description": "Thế giới xuất bản khoa học rung chuyển khi các trang web uy tín như Nature và BioMed Central của Springer Nature đột ngột offline vì tấn công mạng. Vụ việc đặt ra hồi chuông cảnh báo về an ninh cho các nền tảng tri thức số, và liệu hacker có đang nhắm vào các 'thư viện' kiến thức của nhân loại?",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23318433/akrales_220309_4977_0182.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 4,
+      "title": "Nam sinh say rượu, AI tự viết script cầu cứu 'tưởng chủ gặp nạn'",
+      "description": "Một tình huống dở khóc dở cười khi chàng trai say xỉn gõ nhầm bàn phím, khiến công cụ AI Claude Code 'hoảng loạn' tự động viết script gọi cứu hộ. Câu chuyện vui này cho thấy AI ngày càng thông minh, nhưng cũng đôi khi 'hiểu lầm' chủ nhân. Bạn đã từng gặp tình huống éo le nào với AI chưa?",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://genk.vn/ruou-say-dap-chan-len-ban-phim-nam-sinh-khien-claude-code-hot-hoang-tuong-chu-nhan-gap-nan-tu-viet-script-phat-loa-100-goi-nguoi-toi-cuu-165261228172412365.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/28/phong-ngu-am-ap-voi-bieu-tuong-reddit-17984534184241131972123-0-0-991-1586-crop-1798453423865870326154.png"
+    },
+    {
+      "stt": 5,
+      "title": "AI sẽ 'tạo việc' hay 'cướp việc' lập trình viên năm 2027?",
+      "description": "AI đang dần thay đổi thị trường lao động, đặc biệt là ngành IT. Nếu AI có thể đảm nhận nhiều công việc, liệu lập trình viên sẽ có thêm thời gian cho các dự án sáng tạo, hay sẽ phải đối mặt với nguy cơ 'thất nghiệp' khi AI ngày càng thông minh? Hãy cùng bàn luận về tương lai nghề dev trong kỷ nguyên AI.",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+      "image": "https://techcrunch.com/wp-content/uploads/2023/07/yellow-padlock-cyber-rating-getty.jpg?resize=1200,801"
+    },
+    {
+      "stt": 6,
+      "title": "Vụ bê bối Nvidia: Công ty liên quan đối mặt cáo buộc hình sự tại Singapore",
+      "description": "Singapore vừa khởi tố hình sự công ty Megaspeed liên quan đến scandal Nvidia, với cáo buộc chuyển trái phép hàng trăm triệu đô la máy chủ chứa chip Nvidia. Vụ việc không chỉ là bài học về tuân thủ quy định xuất nhập khẩu mà còn hé lộ những góc khuất phức tạp trong chuỗi cung ứng công nghệ toàn cầu.",
+      "time": "07:00:24 29/12/2026",
+      "link": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2303987004.jpg?w=1024"
+    }
+  ]
+}

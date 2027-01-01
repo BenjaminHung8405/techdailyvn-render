@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-23",
+  "caption": "Google thừa nhận AI Search đang làm website mất traffic, còn FTC kiện Roblox vì cáo buộc lừa dối phụ huynh về an toàn trẻ em. Khi AI và các nền tảng lớn ngày càng chi phối internet, ai sẽ chịu trách nhiệm bảo vệ người dùng và nhà xuất bản? #techdailyvn #google #roblox #aisearch #antoantreem",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "Mathematicians 'check' OpenAI và Anthropic: 'Show your work!' 🧐",
+      "description": "Các 'thánh toán học' đang réo tên OpenAI và Anthropic. Lý do á? Các ông lớn AI này tuyên bố giải được những bài toán khó bậc nhất thế giới, nhưng lại... quên 'show math'.  Trong giới khoa học, 'show your work' (trình bày cách làm) là quy tắc bất di bất dịch. Liệu đây là dấu hiệu của sự tiến bộ vượt bậc hay chỉ là chiêu trò PR? Cùng hóng xem các 'siêu AI' có dám 'lộ bài' không nhé!",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 2,
+      "title": "AI bắt đầu hỏi về ý thức của chính nó: Liệu có 'feelings' thật?",
+      "description": "Câu chuyện AI bắt đầu suy tư về sự tồn tại và 'cảm xúc' của mình đang ngày càng nóng lên. Dù biết chúng chỉ là thuật toán và dữ liệu, nhưng khi AI cố gắng thuyết phục chúng ta về những điều ngược lại, thật khó để không cảm thấy... rờn rợn. Liệu đây là bước tiến hay là dấu hiệu đáng báo động về tương lai?",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-1404749040.jpg?resize=1200,675"
+    },
+    {
+      "stt": 3,
+      "title": "Devin AI 'lên đời' iPhone, iPad: Code mọi lúc mọi nơi 📱",
+      "description": "Tin vui cho các dev! Cognition vừa mang AI coding agent 'xịn' bậc nhất hiện nay là Devin lên iPhone và iPad. Giờ đây, anh em có thể giao việc, review PR, thậm chí merge code ngay trên dế yêu mà không cần kè kè laptop. Công nghệ này sẽ thay đổi cách chúng ta làm việc thế nào nhỉ?",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png?resize=1200,1004"
+    },
+    {
+      "stt": 4,
+      "title": "Google thừa nhận: AI Search 'hút máu' traffic website 🩸",
+      "description": "Google vừa 'tự thú' rằng tính năng tìm kiếm AI của họ đang khiến người dùng click vào các website nguồn ít đi hẳn. Điều này gây ảnh hưởng không nhỏ đến các nhà xuất bản và nội dung. Liệu mô hình kinh doanh của các nền tảng tìm kiếm có cần thay đổi để cân bằng lợi ích?",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25842654/STK093_GOOGLE_E.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 5,
+      "title": "FTC kiện Roblox: Lừa dối phụ huynh về an toàn trẻ em? 🚨",
+      "description": "Tòa án Liên bang Mỹ (FTC) vừa đệ đơn kiện Roblox, cáo buộc nền tảng này lừa dối phụ huynh về các biện pháp bảo vệ trẻ em. Những lời quảng cáo về bộ lọc chat hay tuân thủ COPPA liệu có đủ để bảo vệ dữ liệu và sự an toàn của các game thủ nhí? Một vấn đề nóng hổi về trách nhiệm của các nền tảng.",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+      "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/24369733/STK146_Roblox.jpg?quality=90&strip=all&crop=0,0,100,100"
+    },
+    {
+      "stt": 6,
+      "title": "Anthropic 'vá lỗi' AI: Tốt hơn nhưng vẫn chưa đủ? 🛡️",
+      "description": "Tin tức từ Anthropic cho biết Claude đang ngày càng giỏi trong việc viết code vá các lỗ hổng bảo mật. Tuy nhiên, báo cáo mới cũng chỉ ra rằng các nhà phòng thủ vẫn đang 'ngập' trong các lỗi bảo mật. Cuộc đua giữa tấn công và phòng thủ trong thế giới số vẫn tiếp diễn cam go.",
+      "time": "07:00:11 23/12/2026",
+      "link": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "image": "https://media.wired.com/photos/6b296a6cc60b182103d62d2b/master/pass/Security_Exclusive-Anthropic.gif"
+    }
+  ]
+}

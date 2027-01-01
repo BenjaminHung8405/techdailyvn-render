@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-26",
+  "caption": "Dev AI bắt đầu 'pace-quitting' vì sợ chính công nghệ mình tạo ra phát triển vượt tầm kiểm soát. Cùng lúc, Việt Nam bị réo tên trong mạng lưới buôn lậu tài khoản Claude dùng giấy tờ thật để lách lệnh cấm. Theo bạn, siết quản lý AI lúc này là cần thiết hay sẽ làm chậm đổi mới? #techdailyvn #ai #claude #anthropic #antoanai",
+  "articles": [
+    {
+      "stt": 1,
+      "title": "AI \"pace-quitting\" - khi dev sợ chính công nghệ mình tạo ra 🤯",
+      "description": "Chưa kịp nổi tiếng với \"rage-quitting\", giờ dân AI lại \"pace-quitting\" vì lo phát triển vượt tầm kiểm soát. Liệu quy định mới có làm chậm cuộc đua đến siêu trí tuệ?\nNguy cơ này đang len lỏi vào cộng đồng nghiên cứu AI, dấy lên hồi chuông cảnh báo về việc công nghệ phát triển quá nhanh mà chưa có những biện pháp an toàn tương xứng. Mọi thứ đang dần hình thành một làn sóng yêu cầu siết chặt quản lý, và điều này có thể định hình lại toàn bộ cục diện cuộc đua phát triển AI trong tương lai gần.\nBạn nghĩ sao về vấn đề này? Liệu \"pace-quitting\" có trở thành xu hướng mới?\n",
+      "time": "07:00:21 26/12/2026",
+      "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "image": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800"
+    },
+    {
+      "stt": 2,
+      "title": "DJI \"lách luật\" lệnh cấm Mỹ: Bài học xương máu cho dân kỹ thuật 🛡️",
+      "description": "Dù đã cố gắng \"hô biến\" mọi dấu vết, từ che tem máy đến chỉnh sửa tài liệu, DJI vẫn không thoát khỏi tầm ngắm của nhà chức trách Mỹ.\nMột vụ việc mà các cơ quan điều tra đã lần ra mối liên hệ chỉ bằng cách bóc tách từng lớp ngụy trang tinh vi. Nó cho thấy sự phức tạp trong các cuộc chiến thương mại công nghệ, nơi mà ngay cả những chi tiết nhỏ nhất cũng có thể trở thành bằng chứng quyết định.\nĐây là bài học đắt giá cho bất kỳ ai làm trong ngành, về sự minh bạch và tuân thủ quy định quốc tế.\n",
+      "time": "07:00:21 26/12/2026",
+      "link": "https://genk.vn/dji-lach-luat-kieu-gi-cung-khong-thoat-duoc-lenh-cam-cua-my-165261225141839306.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/25/dscf2901-4cdcdd92.jpg"
+    },
+    {
+      "stt": 3,
+      "title": "Mã độc \"tự chuyển tiền\": Doanh nghiệp Nga khốn đốn vì AI biến chất 💸",
+      "description": "Chỉ cần xâm nhập vào máy tính kế toán, mã độc có khả năng âm thầm thay đổi thông tin người nhận hoặc tự tạo lệnh chuyển tiền. \nĐiều này đã khiến các doanh nghiệp tại Nga thiệt hại hàng trăm triệu ruble mỗi tuần, gây ra những tổn thất kinh tế nặng nề và bất ngờ. Sự tinh vi của các cuộc tấn công mạng ngày càng gia tăng, đòi hỏi các biện pháp phòng thủ cấp bách.\nCâu chuyện này gióng lên hồi chuông cảnh báo về an ninh mạng cho mọi tổ chức, doanh nghiệp.\n",
+      "time": "07:00:21 26/12/2026",
+      "link": "https://tuoitre.vn/ma-doc-tu-chuyen-tien-doanh-nghiep-nga-thiet-hai-hang-ti-ruble-100261224223858867.htm",
+      "image": "https://cdn2.tuoitre.vn/thumb_w/1200/471584752817336320/2026/12/24/tin-tac-179812633205078947697-0-4-358-577-crop-1798126388632796178072.png"
+    },
+    {
+      "stt": 4,
+      "title": "Sao lưu dữ liệu: Thói quen \"nhỏ\" tạo nên sự \"lớn\" cho doanh nghiệp! 🗄️",
+      "description": "Trong kỷ nguyên số, dữ liệu không chỉ là tệp tin, mà còn là tài sản quý giá: hồ sơ khách hàng, bí quyết kinh doanh, tri thức tích lũy.\nThói quen sao lưu đúng cách chính là lớp bảo vệ vững chắc nhất cho những tài sản vô hình này. Đừng để mất mát dữ liệu trở thành nỗi ám ảnh.\nBạn đã có thói quen sao lưu dữ liệu hàng ngày chưa?\n",
+      "time": "07:00:21 26/12/2026",
+      "link": "https://genk.vn/bao-ve-nhung-du-lieu-quan-trong-bat-dau-tu-thoi-quen-sao-luu-dung-cach-165261221122617825.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/21/photo1797823095725-17978230958932055793509-17978308444051226450579.jpg"
+    },
+    {
+      "stt": 5,
+      "title": "Buôn lậu tài khoản Claude: Việt Nam bị \"réo tên\" trên bản đồ Đông Nam Á 🌏",
+      "description": "Nhằm lách luật và vượt qua lệnh cấm của Anthropic, các đường dây buôn lậu đang tuyển dụng người dân tại nhiều quốc gia Đông Nam Á, bao gồm cả Việt Nam.\nMục đích là sử dụng giấy tờ tùy thân thật để mở tài khoản Claude, sau đó tuồn sang Trung Quốc. Đây là một hoạt động ngầm cho thấy sự phức tạp và tính toàn cầu của thị trường trái phép.\nBạn nghĩ sao về vấn đề này và cách các đối tượng này \"lách luật\"?\n",
+      "time": "07:00:21 26/12/2026",
+      "link": "https://genk.vn/lo-dien-mang-luoi-buon-lau-tai-khoan-claude-tu-dong-nam-a-sang-trung-quoc-viet-nam-bi-nhac-ten-16526122509582036.chn",
+      "image": "https://genk.mediacdn.vn/zoom/700_438/139269124445442048/2026/12/25/avatar1798167492055-17981674924391603928149.jpg"
+    }
+  ]
+}
